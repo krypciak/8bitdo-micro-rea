@@ -4,6 +4,21 @@
 
 # 8BitDo Micro BLE button-stream firmware notes and patch tools
 
+## Why this exists
+
+The 8BitDo Micro normally works as a HID keyboard/gamepad over Bluetooth
+Classic. BLE-only hosts — such as the ESP32-S3 e-ink reader used here (and
+BLE-only Linux/embedded setups) — cannot consume those Classic HID modes. The
+stock firmware also does not expose BLE HID (HOGP `0x1812`); its BLE side is a
+vendor service (`FF10`/`FF13`) handled by the radio coprocessor, so the host
+MCU cannot simply add a HOGP keyboard profile.
+
+This project reverse-engineers the Micro host firmware and its vendor BLE
+button-stream channel so a companion BLE host can use the controller as an
+input device. The custom firmware exposes raw button masks over `FF13`, keeps
+the status LED solid while streaming (matching a Classic connection), and
+powers the controller off when the host disconnects.
+
 Reverse-engineering notes and build scripts for adapting the 8BitDo Micro's
 vendor BLE GATT channel (`FF10`/`FF13`) into a custom button stream, with a
 solid status LED and Classic-style power-off on BLE disconnect.

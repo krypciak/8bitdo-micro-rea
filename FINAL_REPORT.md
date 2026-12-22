@@ -10,7 +10,21 @@ Earlier failed LED experiments are omitted; see `HANDOFF_REPORT.md` for history.
 
 ---
 
-## 1. Final result
+## 1. Why this work was done
+
+The 8BitDo Micro exposes its normal keyboard/gamepad HID modes over Bluetooth
+Classic, which BLE-only hosts (including the ESP32-S3 e-ink reader used for
+testing) cannot consume. Stock Bluetooth LE only exposes a vendor service
+(`FF10`/`FF13`) through the radio coprocessor; it has no BLE HID/HOGP `0x1812`
+service and the host MCU cannot add one by itself.
+
+The goal of this reverse-engineering work was therefore to make the Micro usable
+as a BLE input device on such hosts: understand the stock firmware and vendor
+`FF13` channel, build a custom image that streams raw button masks over BLE to a
+companion host driver, keep the LED solid while streaming (as on a Classic
+connection), and preserve Classic-like power-off when the host disconnects.
+
+## 2. Final result
 
 What works on the final image:
 
@@ -65,7 +79,7 @@ artifacts are historical and should not be flashed. The final image is
 
 ---
 
-## 2. Flashing
+## 3. Flashing
 
 Device bootloader mode enumerates as `2dc8:3208` (`8BitDo Boot`). The boot-mode
 button combo is: power off with HOME (unplug USB first), then hold
@@ -88,7 +102,7 @@ Flash from the repo root:
 
 ---
 
-## 3. Device and firmware platform
+## 4. Device and firmware platform
 
 - Host MCU: YiChip YCM1310-class ARM **Cortex-M0 / ARMv6-M / Thumb-1 only**.
   No `b.w` or other Thumb-2 instructions may be emitted; new code must be built
@@ -117,7 +131,7 @@ Key radio command/event facts established earlier:
 
 ---
 
-## 4. Verified BLE button-stream protocol (FF10 / FF13)
+## 5. Verified BLE button-stream protocol (FF10 / FF13)
 
 ### GATT layout
 
@@ -212,7 +226,7 @@ Input levels are read from `0x000f873c` (three 16-bit banks, active-low);
 
 ---
 
-## 5. Glassly firmware structure relevant to mods
+## 6. Glassly firmware structure relevant to mods
 
 Base image: `firmware/micro-glassly-buttons-probe-plain.bin` = stock v1.05 plus
 the Glassly hooks/payload. The payload occupies flash tail
@@ -266,7 +280,7 @@ Flash/decryption/build helpers:
 
 ---
 
-## 6. LED and status-indicator internals
+## 7. LED and status-indicator internals
 
 ### Output primitives and polarity
 
@@ -402,7 +416,7 @@ GPIO output/input addresses:
 
 ---
 
-## 7. Host-side notes (ESP32-S3 e-ink host)
+## 8. Host-side notes (ESP32-S3 e-ink host)
 
 The tested e-ink host is `reterminal-sticky-anki` (ESP32-S3, NimBLE central):
 
@@ -457,7 +471,7 @@ Observed hardware results:
 
 ---
 
-## 8. Known limits / open points
+## 9. Known limits / open points
 
 - No standard BLE HID service: the Micro still needs host-side GATT support
   (or a companion daemon); the custom firmware cannot turn it into a generic
