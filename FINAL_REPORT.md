@@ -24,6 +24,13 @@ as a BLE input device on such hosts: understand the stock firmware and vendor
 companion host driver, keep the LED solid while streaming (as on a Classic
 connection), and preserve Classic-like power-off when the host disconnects.
 
+The starting point and core idea came from the **Glassly** project,
+[`tetramo-labs/glassly-8bitdo-micro`](https://github.com/tetramo-labs/glassly-8bitdo-micro),
+whose `micro-glassly-buttons-probe` firmware already implemented the custom
+`FF13` button stream. Its prebuilt image is the base for the LED and power-off
+changes described here; this repository documents the protocol, analyzes the
+stock firmware, and adds the final status-LED/disconnect-power-off wrapper.
+
 ## 2. Final result
 
 What works on the final image:

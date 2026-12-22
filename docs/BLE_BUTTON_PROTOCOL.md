@@ -13,8 +13,10 @@ A host must run a small GATT client to consume the stream.
 - Flashed with `ref/8bitdo-ultimate-re/boot/boot_linux flashe <enc-body> <plain>`
   using `firmware/micro-glassly-buttons-probe-enc-body.bin` and
   `firmware/micro-glassly-buttons-probe-plain.bin`; readback verified 77,824 B.
-- Source project: `tetramo-labs/glassly-8bitdo-micro` (cloned under
-  `/tmp/opencode/related/glassly-8bitdo-micro` on this host).
+- Source project / idea: [`tetramo-labs/glassly-8bitdo-micro`](https://github.com/tetramo-labs/glassly-8bitdo-micro)
+  (the base `micro-glassly-buttons-probe` image comes from this project; the
+  Glassly source was cloned under `/tmp/opencode/related/glassly-8bitdo-micro`
+  on the analysis host and is not included in this repository).
 - **Final hardened image (2026-12-22):**
   `firmware/micro-glassly-led-status-autoff*` adds the solid status LED and
   auto-power-off on BLE disconnect while preserving the stock stream/power

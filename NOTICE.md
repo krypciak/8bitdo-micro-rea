@@ -33,10 +33,12 @@ code). Its original license and attribution are preserved in
 - Copyright (c) 2026 8bitdo-ultimate-re contributors (MIT)
 - `8cryptdo.py`: Copyright (c) 2026 AeroModes <mail@aeromod.es> (MIT)
 
-The Glassly / `tetramo-labs/glassly-8bitdo-micro` project is referenced in the
-protocol documentation and was used as a base for hardware experiments, but no
-Glassly source or binaries are included in this repository. The base Glassly
-image must be obtained/built separately by the user.
+The Glassly project (`tetramo-labs/glassly-8bitdo-micro`,
+<https://github.com/tetramo-labs/glassly-8bitdo-micro>) is the source of the
+custom BLE button-stream approach used as the base for this work. It is
+referenced in the documentation, but no Glassly source or binaries are included
+in this repository. The base Glassly image must be obtained/built separately by
+the user.
 
 The firmware build script expects a local, user-supplied
 `firmware/micro-glassly-buttons-probe-plain.bin`; that image is not part of

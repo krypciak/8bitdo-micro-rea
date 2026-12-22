@@ -15,9 +15,14 @@ MCU cannot simply add a HOGP keyboard profile.
 
 This project reverse-engineers the Micro host firmware and its vendor BLE
 button-stream channel so a companion BLE host can use the controller as an
-input device. The custom firmware exposes raw button masks over `FF13`, keeps
-the status LED solid while streaming (matching a Classic connection), and
-powers the controller off when the host disconnects.
+input device. The approach builds on the **Glassly** project
+([`tetramo-labs/glassly-8bitdo-micro`](https://github.com/tetramo-labs/glassly-8bitdo-micro)),
+which demonstrated a custom Micro BLE button-stream firmware over `FF13`; this
+work uses that image as the base and extends it with the stock LED/power study,
+solid status LED, disconnect auto power-off, and host integration notes. The
+custom firmware exposes raw button masks over `FF13`, keeps the status LED
+solid while streaming (matching a Classic connection), and powers the
+controller off when the host disconnects.
 
 Reverse-engineering notes and build scripts for adapting the 8BitDo Micro's
 vendor BLE GATT channel (`FF10`/`FF13`) into a custom button stream, with a
