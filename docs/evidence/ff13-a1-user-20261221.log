@@ -1,0 +1,32 @@
+Connecting to device... Done
+[0;94m[GATT client][0m# GATT client not initialized
+[0;94m[GATT client][0m# GATT client not initialized
+[0;94m[GATT client][0m# GATT client not initialized
+[0;94m[GATT client][0m# GATT client not initialized
+[0;94m[GATT client][0m# GATT client not initialized
+[0;94m[GATT client][0m# Service Added - UUID: 00001801-0000-1000-8000-00805f9b34fb start: 0x0001 end: 0x0004
+[0;94m[GATT client][0m# Service Added - UUID: 00001800-0000-1000-8000-00805f9b34fb start: 0x0005 end: 0x000b
+[0;94m[GATT client][0m# Service Added - UUID: 0000ff10-0000-1000-8000-00805f9b34fb start: 0x000c end: 0x000f
+[0;94m[GATT client][0m# GATT discovery procedures complete
+[0;94m[GATT client][0m# 
+[0;91mservice[0m - start: 0x0001, end: 0x0004, type: primary, uuid: 00001801-0000-1000-8000-00805f9b34fb
+	  [0;93mcharac[0m - start: 0x0002, value: 0x0003, props: 0x20, ext_props: 0x0000, uuid: 00002a05-0000-1000-8000-00805f9b34fb
+		  [0;95mdescr[0m - handle: 0x0004, uuid: 00002902-0000-1000-8000-00805f9b34fb
+
+[0;91mservice[0m - start: 0x0005, end: 0x000b, type: primary, uuid: 00001800-0000-1000-8000-00805f9b34fb
+	  [0;93mcharac[0m - start: 0x0006, value: 0x0007, props: 0x02, ext_props: 0x0000, uuid: 00002a00-0000-1000-8000-00805f9b34fb
+	  [0;93mcharac[0m - start: 0x0008, value: 0x0009, props: 0x02, ext_props: 0x0000, uuid: 00002a01-0000-1000-8000-00805f9b34fb
+	  [0;93mcharac[0m - start: 0x000a, value: 0x000b, props: 0x02, ext_props: 0x0000, uuid: 00002a04-0000-1000-8000-00805f9b34fb
+
+[0;91mservice[0m - start: 0x000c, end: 0x000f, type: primary, uuid: 0000ff10-0000-1000-8000-00805f9b34fb
+	  [0;93mcharac[0m - start: 0x000d, value: 0x000e, props: 0x18, ext_props: 0x0000, uuid: 0000ff13-0000-1000-8000-00805f9b34fb
+		  [0;95mdescr[0m - handle: 0x000f, uuid: 00002902-0000-1000-8000-00805f9b34fb
+
+[0;94m[GATT client][0m# [0;94m[GATT client][0m# 
+Read value (14 bytes): 38 30 45 4c 00 00 00 00 00 00 00 00 00 00 
+[0;94m[GATT client][0m# [0;94m[GATT client][0m# 
+Read request failed: Unlikely Error (0x0e)
+[0;94m[GATT client][0m# Device disconnected: Connection timed out
+
+
+Shutting down...

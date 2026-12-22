@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>8BitDo Ultimate BT (80NA) — Switch 2 Wake WebHID Flasher (Beta)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">80NA · fw 1.11 only</span>
+        <span class="badge badge-warn">WebHID Beta</span>
+        <span class="badge">100% Local · Offline</span>
+      </div>
+      <h1>8BitDo Ultimate Bluetooth — Switch 2 Shake-to-Wake</h1>
+      <p class="subtitle">
+        Dump your controller's stock <code>1.11</code> firmware, patch it locally in your browser,
+        and flash it back over USB — no Terminal, Python, or WSL2 needed.
+      </p>
+    </header>
+
+    <div id="env-banner" class="banner banner-error hidden"></div>
+    <div id="flash-danger-banner" class="banner banner-error hidden">
+      <strong>DO NOT UNPLUG USB.</strong> Flash or verification did not complete — your controller is still safely in BOOT mode.
+      Re-try flashing or use <strong>Restore Stock</strong> below.
+    </div>
+
+    <section class="card" id="step-connect">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <div>
+          <h2>Connect in USB BOOT mode</h2>
+          <p class="muted">Unplug USB, hold <strong>LB + RB</strong> firmly, plug the USB-C data cable in, then click Connect.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btn-connect" class="btn btn-primary">Connect &amp; Identify Controller</button>
+        <button id="btn-disconnect" class="btn btn-ghost hidden">Disconnect</button>
+      </div>
+      <div id="device-status" class="status-box muted">Not connected.</div>
+      <p class="hint">
+        Linux users: if the picker is empty or fails to open, install
+        <code>boot/99-8bitdo-boot.rules</code> in <code>/etc/udev/rules.d/</code> and reload udev.
+      </p>
+    </section>
+
+    <section class="card" id="step-backup">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <div>
+          <h2>Back Up Original Stock 1.11 Firmware (Required)</h2>
+          <p class="muted">
+            Read-only step. Saves a verified <code>128 KB</code> backup to your computer so you can revert anytime.
+          </p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btn-backup" class="btn btn-primary" disabled>Read &amp; Download Backup</button>
+        <label class="btn btn-secondary file-label">
+          Or Load Existing Stock 1.11 Backup (.bin)
+          <input type="file" id="input-stock-file" accept=".bin" />
+        </label>
+      </div>
+      <div class="progress-wrap hidden" id="backup-progress-wrap">
+        <progress id="backup-progress" value="0" max="131072"></progress>
+        <span id="backup-progress-text" class="mono">0 / 131072</span>
+      </div>
+      <div id="backup-status" class="status-box muted">Waiting for controller connection or local stock 1.11 backup.</div>
+    </section>
+
+    <section class="card" id="step-mac">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <div>
+          <h2>Enter Your Joy-Con 2 / Pro Controller 2 BLE MAC</h2>
+          <p class="muted">
+            Switch 2 only wakes from a Bluetooth address belonging to a Joy-Con 2 or Switch 2 Pro Controller paired to that console.
+          </p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          <span>Joy-Con 2 / Pro 2 BLE MAC</span>
+          <input id="input-mac" type="text" placeholder="AA:BB:CC:DD:EE:FF" autocomplete="off" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span>Controller Type (PID)</span>
+          <select id="select-pid">
+            <option value="joycon-l">Left Joy-Con 2 (0x2066)</option>
+            <option value="joycon-r">Right Joy-Con 2 (0x2067)</option>
+            <option value="pro2">Switch 2 Pro Controller (0x2069)</option>
+          </select>
+        </label>
+      </div>
+      <div id="mac-status" class="status-box muted">Enter a 6-byte MAC address (e.g. <code>AA:BB:CC:DD:EE:FF</code>).</div>
+      <details class="help-details">
+        <summary>How to find your Joy-Con 2 BLE MAC address</summary>
+        <ul>
+          <li><strong>Android (easiest):</strong> Put Switch 2 to sleep (or detach a Joy-Con 2), press a button on the Joy-Con 2, and scan with <strong>nRF Connect</strong>. In busy areas, filter by <strong>Company ID: <code>0x0553</code></strong> (or <strong>Raw advertising data: <code>5305</code></strong>) to show only your Joy-Con 2s.</li>
+          <li><strong>Windows:</strong> Use <strong>Bluetooth LE Explorer</strong> (Microsoft Store).</li>
+          <li><strong>Linux:</strong> Run <code>bluetoothctl</code> → <code>scan on</code>.</li>
+          <li><em>Note:</em> iOS/iPadOS and macOS hide real BLE MAC addresses behind random UUIDs, so nRF Connect on iPhone will not show the MAC.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="card" id="step-flash">
+      <div class="step-head">
+        <span class="step-num">4</span>
+        <div>
+          <h2>Patch &amp; Flash <code>v22</code></h2>
+          <p class="muted">
+            Replaces Switch 1 shake-to-wake with Switch 2 shake-to-wake. Revertible anytime with Restore Stock below.
+          </p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btn-flash" class="btn btn-accent" disabled>Patch &amp; Flash v22 to Controller</button>
+      </div>
+      <div class="progress-wrap hidden" id="flash-progress-wrap">
+        <progress id="flash-progress" value="0" max="131072"></progress>
+        <span id="flash-progress-text" class="mono">Idle</span>
+      </div>
+      <div id="flash-status" class="status-box muted">Complete Steps 1–3 to enable flashing.</div>
+    </section>
+
+    <section class="card card-subtle" id="step-restore">
+      <h2>Restore Stock Firmware</h2>
+      <p class="muted">Select your <code>131072</code>-byte plaintext backup (<code>8bitdo-80na-stock-1.11-backup.bin</code>) to restore stock <code>1.11</code>.</p>
+      <div class="actions">
+        <label class="btn btn-secondary file-label">
+          Select Backup (.bin)
+          <input type="file" id="input-restore-file" accept=".bin" />
+        </label>
+        <button id="btn-restore" class="btn btn-warn" disabled>Restore Selected Backup</button>
+      </div>
+      <div id="restore-status" class="status-box muted">No restore image selected.</div>
+    </section>
+
+    <section class="card card-subtle">
+      <details open>
+        <summary><strong>Diagnostic Log</strong> (useful for troubleshooting &amp; WebHID verification)</summary>
+        <pre id="log-output" class="log-box"></pre>
+      </details>
+    </section>
+
+    <footer class="footer muted">
+      <p>
+        Open-source (MIT) · Runs 100% offline in your browser · No telemetry · No proprietary firmware binaries hosted.
+        <a href="https://github.com/gomezluisj/8bitdo-ultimate-re" target="_blank" rel="noopener">GitHub Repository</a>
+      </p>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

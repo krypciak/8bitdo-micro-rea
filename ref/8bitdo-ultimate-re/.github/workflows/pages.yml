@@ -1,0 +1,53 @@
+name: Deploy WebHID Flasher to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "build_v22.py"
+      - "thumb_asm.py"
+      - "8cryptdo.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify web/patch_v22.js sync & Python/JS bit-for-bit parity
+        run: |
+          python3 web/gen_patch_js.py --check
+          node web/test_parity.mjs
+
+      - name: Prepare Pages artifact (static web assets only)
+        run: |
+          mkdir -p _site
+          cp web/index.html web/style.css web/app.js web/boot_webhid.js web/cryptdo.js web/patch_v22.js _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

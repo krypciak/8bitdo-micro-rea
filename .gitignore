@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Proprietary 8BitDo firmware, vendor software, and local device dumps
+# ---------------------------------------------------------------------------
+# Keep all vendor-supplied or vendor-derived binaries out of this repository.
+# Do not redistribute official firmware packages, decrypted images, updater
+# packages, sibling firmware dumps, or device backups. Obtain official images
+# from the vendor and keep them locally; only patches/scripts are tracked.
+8BitDo_Firmware_Updater_Win.zip
+*.dat
+*.yichip.bin
+*.bin
+*.zip
+*.exe
+*.o
+*.pkl
+*.dis
+fw105.o
+fwupdtool-get-devices.txt
+wrap.s
+
+# Local firmware build outputs (keep firmware/README.md only)
+firmware/*
+!firmware/README.md
+
+# Local backups, sibling firmware analysis dumps, fetcher scratch
+backups/
+siblings/
+8bitdo-firmware-fetcher/
+8bitdo-micro-handoff/
+
+# ---------------------------------------------------------------------------
+# Compiled reference-repo artifacts (MIT sources in ref/ are tracked)
+# ---------------------------------------------------------------------------
+ref/8bitdo-ultimate-re/boot/boot_linux
+ref/8bitdo-ultimate-re/boot/boot_macos
+ref/8bitdo-ultimate-re/boot/boot_*.tmp.*
+ref/8bitdo-ultimate-re/boot/build/
+ref/8bitdo-ultimate-re/__pycache__/
+ref/8bitdo-ultimate-re/.cache/
+ref/8bitdo-ultimate-re/tmp/
+ref/8bitdo-ultimate-re/**/*.pyc
+ref/8bitdo-ultimate-re/**/__pycache__/
+
+# ---------------------------------------------------------------------------
+# General build / Python / editor / OS noise
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.log
+!docs/evidence/*.log
+.venv/
+venv/
+env/
+build/
+dist/
+.cache/
+tmp/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
