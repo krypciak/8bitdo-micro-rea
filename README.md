@@ -6,8 +6,16 @@
 
 ## Why this exists
 
-The 8BitDo Micro normally works as a HID keyboard/gamepad over Bluetooth
-Classic. BLE-only hosts — such as the ESP32-S3 e-ink reader used here (and
+I wanted my 8BitDo Micro bluetooth gamepad to work with my reTerminal Sticky eink device,  
+but the gamepad only worked as a HID keyboard/gamepad over Bluetooth Classic,  
+meanwhile the ESP32-S3 that the reTerminal Sticky runs on only supports Bluetooth Low Energy (BLE).  
+So an LLM reverse-enginiered the firmware and solved this problem.  
+
+> [!CAUTION]
+> END OF HUMAN WRITTEN README
+
+The 8BitDo Micro normally works as a HID keyboard/gamepad over Bluetooth Classic.
+BLE-only hosts — such as the ESP32-S3 e-ink reader used here (and
 BLE-only Linux/embedded setups) — cannot consume those Classic HID modes. The
 stock firmware also does not expose BLE HID (HOGP `0x1812`); its BLE side is a
 vendor service (`FF10`/`FF13`) handled by the radio coprocessor, so the host
