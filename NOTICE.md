@@ -40,6 +40,15 @@ referenced in the documentation, but no Glassly source or binaries are included
 in this repository. The base Glassly image must be obtained/built separately by
 the user.
 
+**Important license note:** the Glassly repository has **no top-level license
+file** for its own code/artifacts (only its bundled `third_party/8cryptdo` has
+an MIT license). Glassly's own files are therefore not MIT-licensed by this
+project and remain the property of their authors (all rights reserved by
+default). This repository's `LICENSE` applies only to original material here,
+not to Glassly code or Glassly-derived firmware images. Obtain permission or
+otherwise ensure you have the right to use/build the Glassly base image before
+redistributing anything derived from it.
+
 The firmware build script expects a local, user-supplied
 `firmware/micro-glassly-buttons-probe-plain.bin`; that image is not part of
 this repository.
