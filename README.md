@@ -1,3 +1,7 @@
+> [!CAUTION]
+>
+> # 🚨 EXTREMELY VIBECODED 🚨
+
 # 8BitDo Micro BLE button-stream firmware notes and patch tools
 
 Reverse-engineering notes and build scripts for adapting the 8BitDo Micro's
